@@ -26,7 +26,7 @@ jobs:
 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| go-version | string | `1.25.5` | Go version used by the workflow |
+| go-version | string | `1.27.4` | Go version used by the workflow |
 | test-tags | string | `""` | Optional Go build tags passed to `go test` |
 
 #### Jobs Included
@@ -52,7 +52,7 @@ jobs:
   release:
     uses: Rafael24595/github-workflows/.github/workflows/go-release.yml@main
     with:
-      go-version: "1.25.5"
+      go-version: "1.27.4"
       artifact-name: "my-library"
 ```
 
@@ -60,7 +60,7 @@ jobs:
 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| go-version | string | `1.25.5` | Go version used by the workflow |
+| go-version | string | `1.27.4` | Go version used by the workflow |
 | artifact-name | string | `release` | Name of the generated release artifact |
 
 #### Features
@@ -135,7 +135,7 @@ jobs:
   release:
     uses: Rafael24595/github-workflows/.github/workflows/go-executable.yml@main
     with:
-      go-version: "1.25.5"
+      go-version: "1.27.4"
       artifact-name: "my-app"
       build-paths: "./cmd/api,./cmd/worker"
 ```
@@ -144,7 +144,7 @@ jobs:
 
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| go-version | string | `1.25.5` | Go version used by the workflow |
+| go-version | string | `1.27.4` | Go version used by the workflow |
 | artifact-name | string | `app` | Base name used for generated executables |
 | build-paths | string | `.` | Comma-separated list of Go package paths to compile |
 

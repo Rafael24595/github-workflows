@@ -10,7 +10,7 @@ on:
       go-version:
         required: false
         type: string
-        default: '1.25.5'
+        default: '1.27.4'
 
       test-tags:
         required: false
