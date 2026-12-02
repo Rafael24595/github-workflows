@@ -10,6 +10,11 @@ on:
         type: string
         default: "1.27.4"
 
+      working-directory:
+        required: false
+        type: string
+        default: '.'
+
       artifact-name:
         type: string
         default: "release"
@@ -20,6 +25,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
 
     steps:
       - uses: actions/checkout@v6
@@ -72,6 +80,7 @@ jobs:
         with:
           go-version: ${{ inputs.go-version }}
           cache: true
+          cache-dependency-path: ${{ inputs.working-directory }}/go.sum
 
       - name: Build & test
         run: go test ./...
@@ -93,7 +102,7 @@ jobs:
         run: |
           git archive --format=tar.gz \
             --output=${ARTIFACT}-${VERSION}.tar.gz \
-            $VERSION
+            "$VERSION" -- .
 
       - name: Create release
         env:

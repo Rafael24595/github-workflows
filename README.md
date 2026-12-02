@@ -27,6 +27,7 @@ jobs:
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | go-version | string | `1.27.4` | Go version used by the workflow |
+| working-directory | string | `.` | Folder of the Go module, relative to the repository root |
 | test-tags | string | `""` | Optional Go build tags passed to `go test` |
 
 #### Jobs Included
@@ -36,6 +37,23 @@ jobs:
 - Lint (golangci-lint)
 
 ---
+
+#### Several modules
+
+A repository with several Go modules calls the workflow once per module:
+
+```yaml
+jobs:
+  ci:
+    strategy:
+      matrix:
+        module:
+          - tools/validator/business_csv
+          - scripts/migrations/release_2_0_0
+    uses: Rafael24595/github-workflows/.github/workflows/go-ci.yml@main
+    with:
+      working-directory: ${{ matrix.module }}
+```
 
 ### Go Release
 
@@ -61,6 +79,7 @@ jobs:
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | go-version | string | `1.27.4` | Go version used by the workflow |
+| working-directory | string | `.` | Folder of the Go module, relative to the repository root |
 | artifact-name | string | `release` | Name of the generated release artifact |
 
 #### Features
@@ -90,6 +109,10 @@ Supported formats:
 - `v1.2.3-dev.0`
 
 Development versions ending in `-dev.0` are automatically converted into timestamped versions during the release process.
+
+> The release workflows read `go.package.yml` from `working-directory`, but tags are shared by
+> the whole repository: publish at most one module per repository. A library in a subfolder
+> would also need tags prefixed with that folder (`folder/v1.2.3`) to be found by `go get`.
 
 #### Branch Rules
 
@@ -145,6 +168,7 @@ jobs:
 | Name | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | go-version | string | `1.27.4` | Go version used by the workflow |
+| working-directory | string | `.` | Folder of the Go module, relative to the repository root |
 | artifact-name | string | `app` | Base name used for generated executables |
 | build-paths | string | `.` | Comma-separated list of Go package paths to compile |
 
@@ -195,6 +219,10 @@ v1.2.3-dev.0 -> v1.2.3-dev.20261012123045
 ```
 
 Stable releases are allowed only from the `main` branch, while development releases are allowed only from the `dev` branch. Releases from other branches, or releases whose version type does not match the branch, will fail.
+
+> The release workflows read `go.package.yml` from `working-directory`, but tags are shared by
+> the whole repository: publish at most one module per repository. A library in a subfolder
+> would also need tags prefixed with that folder (`folder/v1.2.3`) to be found by `go get`.
 
 #### Build Configuration
 
